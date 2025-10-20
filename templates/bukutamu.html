@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Buku Tamu Digital</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #111827;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+
+        .pesan {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .pesan strong {
+            color: #1d4ed8;
+        }
+
+        .kosong {
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 Buku Tamu Digital</h1>
+        <form method="POST" action="">
+            <label for="nama">Nama:</label>
+            <input type="text" name="nama" id="nama" required>
+
+            <label for="pesan" style="margin-top:10px;">Pesan:</label>
+            <textarea name="pesan" id="pesan" required></textarea>
+
+            <button type="submit">Kirim</button>
+        </form>
+
+        <h2>Pesan yang Masuk</h2>
+        {% if semua_pesan %}
+            {% for p in semua_pesan|reverse %}
+                <div class="pesan">
+                    <strong>{{ p.nama }}</strong><br>
+                    <p>{{ p.pesan }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="kosong">Belum ada pesan. Jadilah yang pertama!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
